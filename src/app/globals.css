@@ -1,0 +1,261 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: var(--font-ibm-plex-sans), "IBM Plex Sans", system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-ibm-plex-mono), "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Deep Blueprint Dark (Default) */
+  --bg-canvas: #08111f;
+  --bg-surface: #0e1b2f;
+  --bg-surface-alt: #13243e;
+  --bg-elevated: #172b49;
+  --bg-grid: rgba(147, 197, 253, 0.065);
+  --border-subtle: rgba(148, 184, 232, 0.19);
+  --border-strong: rgba(148, 184, 232, 0.38);
+
+  --ink-primary: #f0f6fc;
+  --ink-secondary: #aec4df;
+  --ink-muted: #84a1c7;
+
+  --accent-solid: #2563eb;
+  --accent-solid-hover: #1d4ed8;
+  --accent-on-solid: #ffffff;
+  --accent-ink: #60a5fa;
+  --accent-soft: rgba(59, 130, 246, 0.16);
+
+  --status-active-ink: #93c5fd;
+  --status-active-bg: rgba(37, 99, 235, 0.2);
+  --status-active-border: rgba(96, 165, 250, 0.42);
+
+  --status-verified-ink: #86efac;
+  --status-verified-bg: rgba(34, 197, 94, 0.16);
+  --status-verified-border: rgba(134, 239, 172, 0.38);
+
+  --status-thesis-ink: #fde68a;
+  --status-thesis-bg: rgba(245, 158, 11, 0.16);
+  --status-thesis-border: rgba(252, 211, 77, 0.38);
+
+  --danger-ink: #fca5a5;
+  --danger-bg: rgba(239, 68, 68, 0.15);
+  --danger-border: #f87171;
+
+  --success-ink: #86efac;
+  --success-bg: rgba(34, 197, 94, 0.15);
+  --success-border: #4ade80;
+
+  --diagram-frame: #0b1628;
+  --diagram-node: #12233c;
+  --diagram-line: rgba(96, 165, 250, 0.45);
+
+  --scrollbar-track: #08111f;
+  --scrollbar-thumb: #334f77;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  accent-color: var(--accent-solid);
+}
+
+:root[data-theme="light"],
+:root:has(> head > meta[name="color-scheme"][content="light"]) {
+  color-scheme: light;
+
+  /* Light Drafting Paper */
+  --bg-canvas: #f4f7fc;
+  --bg-surface: #ffffff;
+  --bg-surface-alt: #eaf0f9;
+  --bg-elevated: #e1eaf6;
+  --bg-grid: rgba(29, 78, 216, 0.055);
+  --border-subtle: #cad9eb;
+  --border-strong: #87a5ca;
+
+  --ink-primary: #0b192e;
+  --ink-secondary: #2e4565;
+  --ink-muted: #4a6386;
+
+  --accent-solid: #1d4ed8;
+  --accent-solid-hover: #1e40af;
+  --accent-on-solid: #ffffff;
+  --accent-ink: #1d4ed8;
+  --accent-soft: #dbeafe;
+
+  --status-active-ink: #1e40af;
+  --status-active-bg: #dbeafe;
+  --status-active-border: #93c5fd;
+
+  --status-verified-ink: #166534;
+  --status-verified-bg: #dcfce7;
+  --status-verified-border: #86efac;
+
+  --status-thesis-ink: #92400e;
+  --status-thesis-bg: #fef3c7;
+  --status-thesis-border: #fcd34d;
+
+  --danger-ink: #b91c1c;
+  --danger-bg: #fef2f2;
+  --danger-border: #dc2626;
+
+  --success-ink: #166534;
+  --success-bg: #f0fdf4;
+  --success-border: #16a34a;
+
+  --diagram-frame: #edf3fb;
+  --diagram-node: #ffffff;
+  --diagram-line: rgba(29, 78, 216, 0.42);
+
+  --scrollbar-track: #e5edf7;
+  --scrollbar-thumb: #6e89ad;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+  accent-color: var(--accent-solid);
+}
+
+:root[data-theme="dark"],
+:root:has(> head > meta[name="color-scheme"][content="dark"]) {
+  color-scheme: dark;
+}
+
+@supports not (scrollbar-color: auto) {
+  html::-webkit-scrollbar {
+    width: 12px;
+    height: 12px;
+  }
+  html::-webkit-scrollbar-track {
+    background: var(--scrollbar-track);
+  }
+  html::-webkit-scrollbar-thumb {
+    background: var(--scrollbar-thumb);
+  }
+}
+
+html {
+  scroll-behavior: smooth;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
+body {
+  min-height: 100dvh;
+  background-color: var(--bg-canvas);
+  color: var(--ink-primary);
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+
+::selection {
+  background-color: var(--accent-soft);
+  color: var(--ink-primary);
+}
+
+/* Offset anchored sections cleanly below sticky 72px header */
+section[id],
+div[id],
+main[id] {
+  scroll-margin-top: 5.75rem;
+}
+
+/* Subtle architectural drafting grid */
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
+  background-size: 32px 32px;
+}
+
+.blueprint-grid-dense {
+  background-image:
+    linear-gradient(to right, var(--bg-grid) 1px, transparent 1px),
+    linear-gradient(to bottom, var(--bg-grid) 1px, transparent 1px);
+  background-size: 16px 16px;
+}
+
+/* Visually hidden helper keeping focusable elements visible when focused */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link {
+  position: fixed;
+  inset-block-start: 0.75rem;
+  inset-inline-start: 0.75rem;
+  z-index: 100;
+  padding: 0.75rem 1.25rem;
+  border: 2px solid var(--accent-ink);
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  font-family: var(--font-mono);
+  font-size: 0.875rem;
+  font-weight: 600;
+  text-decoration: none;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus,
+.skip-link:focus-visible {
+  transform: translateY(0);
+}
+
+/* High-contrast focus ring across interactive controls */
+:where(a:any-link, button, input, select, textarea, summary, [tabindex]):focus-visible {
+  outline: 3px solid var(--accent-ink);
+  outline-offset: 3px;
+}
+
+/* Form controls: >= 16px to prevent iOS zoom, >= 48px touch target */
+.field-control {
+  font: inherit;
+  font-size: max(1rem, 1em);
+  min-block-size: 48px;
+  background-color: var(--bg-surface);
+  color: var(--ink-primary);
+  border: 1px solid var(--border-strong);
+  transition: border-color 150ms ease, background-color 150ms ease;
+}
+
+.field-control::placeholder {
+  color: var(--ink-muted);
+}
+
+.field-control:is(:user-invalid, .user-invalid-fallback) {
+  border-color: var(--danger-border);
+  background-color: var(--danger-bg);
+}
+
+.field-control[aria-invalid="true"] {
+  border-color: var(--danger-border);
+  background-color: var(--danger-bg);
+}
+
+/* Opt in to subtle motion only when reduced motion is not requested */
+.plate-card {
+  transition: border-color 180ms ease, background-color 180ms ease;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .plate-card {
+    transition:
+      border-color 180ms ease,
+      background-color 180ms ease,
+      transform 180ms ease;
+  }
+
+  .plate-card:hover {
+    transform: translateY(-2px);
+  }
+}

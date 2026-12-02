@@ -1,0 +1,26 @@
+# Dependencies
+node_modules/
+.pnpm-store/
+
+# Build outputs
+.next/
+out/
+dist/
+build/
+coverage/
+
+# Environment & secrets
+.env*
+!.env.example
+
+# Local databases & artifacts
+*.db*
+*.sqlite*
+.data/
+*.tsbuildinfo
+.vercel
+*.log
+
+# Large local media
+*.mp4
+*.mov
